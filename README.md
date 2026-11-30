@@ -1,6 +1,6 @@
 # QueryMind: SQL-Agent Q&A and RAG Chatbot for Multiple Databases
 
-QueryMind is an agentic chatbot that answers questions over several data sources: two SQLite databases (travel and Chinook), two vector databases (short stories and an airline policy FAQ), and web search. An LLM agent graph decides which tool to use for each question. The app runs in a Gradio UI, and LangSmith is used to monitor the agents.
+QueryMind is an agentic chatbot that answers questions over several data sources: a SQLite database (Chinook), two vector databases (short stories and an airline policy FAQ), and web search. An LLM agent graph decides which tool to use for each question. The app runs in a Gradio UI, and LangSmith is used to monitor the agents.
 
 Live demo: https://huggingface.co/spaces/7beshoyarnest/QueryMind
 
@@ -10,12 +10,10 @@ This project is adapted from the open-source "AgentGraph" project in Farzad-R's 
 
 ## Tools the agent can use
 
-- Travel SQL agent: questions over the travel SQLite database
-  
 - Chinook SQL agent: questions over the Chinook (music store) SQLite database
   
 - Stories RAG: retrieval over a vector database of short stories
-  
+
 - Airline policy RAG: retrieval over a vector database of an airline policy FAQ
   
 - Tavily search: web search
@@ -31,7 +29,6 @@ Groq (`openai/gpt-oss-120b`), LangChain, LangGraph, LangSmith, ChromaDB, Tavily 
    git clone https://github.com/7BeshoyArnest/QueryMind.git
    cd QueryMind
    ```
-   
 2. Create and activate a virtual environment:
    ```bash
    python -m venv venv
@@ -40,12 +37,11 @@ Groq (`openai/gpt-oss-120b`), LangChain, LangGraph, LangSmith, ChromaDB, Tavily 
    # Linux / macOS
    source venv/bin/activate
    ```
-   
 3. Install the dependencies:
    ```bash
    pip install -r requirements.txt
    ```
-4. The travel and Chinook SQLite databases and the prebuilt vector databases are already in the `data` folder. Their sources are listed under "Data sources" below.
+4. The Chinook SQLite database and the prebuilt vector databases are already in the `data` folder. Their sources are listed under "Data sources" below.
    
 5. Create a `.env` file and add `GROQ_API_KEY`, `TAVILY_API_KEY` and `LANGCHAIN_API_KEY`.
    
@@ -78,7 +74,7 @@ Note: the `CMD` line in the Dockerfile must use a forward slash, `CMD ["python",
 1. Put your data in the `data` folder.
  
 2. Update the settings in `configs/tools_config.yml`.
-
+ 
 3. Load them in `src/agent_graph/load_tools_config.py`.
 
 For unstructured documents, point the config at your document folder and run `python src/prepare_vector_db.py`. App settings live in the YAML files in `configs` and are loaded by `src/chatbot/load_config.py` and `src/agent_graph/load_tools_config.py`.
@@ -103,10 +99,8 @@ For unstructured documents, point the config at your document folder and run `py
 
 ## Data sources
 
-- Travel SQL database: https://www.kaggle.com/code/mpwolke/airlines-sqlite
-  
 - Chinook SQL database: https://database.guide/2-sample-databases-sqlite/
-
+  
 - Stories vector database (documents in `data/unstructured_docs/stories`)
   
 - Airline policy FAQ vector database (documents in `data/unstructured_docs/swiss_airline_policy`)
