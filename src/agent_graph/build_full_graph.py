@@ -2,7 +2,6 @@ from langgraph.checkpoint.memory import MemorySaver
 from langgraph.graph import StateGraph, START
 from langchain_groq import ChatGroq
 from agent_graph.tool_chinook_sqlagent import query_chinook_sqldb
-from agent_graph.tool_travel_sqlagent import query_travel_sqldb
 from agent_graph.tool_lookup_policy_rag import lookup_swiss_airline_policy
 from agent_graph.tool_tavily_search import load_tavily_search_tool
 from agent_graph.tool_stories_rag import lookup_stories
@@ -54,7 +53,6 @@ def build_graph():
     tools = [search_tool,
              lookup_swiss_airline_policy,
              lookup_stories,
-             query_travel_sqldb,
              query_chinook_sqldb,
              ]
     # Tell the LLM which tools it can call
@@ -70,7 +68,6 @@ def build_graph():
             search_tool,
             lookup_swiss_airline_policy,
             lookup_stories,
-            query_travel_sqldb,
             query_chinook_sqldb,
         ])
     graph_builder.add_node("tools", tool_node)
